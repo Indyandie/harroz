@@ -365,10 +365,11 @@ hl.window_rule({
 hl.window_rule({
   match = { class = "^xdg-desktop-portal-gtk$" },
   float = true,
-  -- size = "70% 70%",
+  size = "70% 70%",
   move = {
     "(monitor_w - window_w) / 2",
     "48"
+    -- "monitor_h - window_h"
   },
   border_color = "rgba(" .. kurokula.BLUE_LIGHT ..
       "84)",
