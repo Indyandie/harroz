@@ -363,13 +363,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
-  match = { class = "^xdg-desktop-portal-gtk$" },
+  match = { class = "xdg-desktop-portal-gtk" },
   float = true,
-  size = "70% 70%",
+  size = { "monitor_w * 0.8",
+    " 700" },
   move = {
-    "(monitor_w - window_w) / 2",
-    "48"
-    -- "monitor_h - window_h"
+    "(monitor_w - window_w)/2",
+    "monitor_h * 0.1"
   },
   border_color = "rgba(" .. kurokula.BLUE_LIGHT ..
       "84)",
@@ -392,7 +392,7 @@ hl.gesture({
   workspace_name = "special"
 })
 
-local zoom_level = 1.23
+local zoom_level = 0.25
 
 hl.gesture({
   mods = "SHIFT + SUPER",
@@ -413,6 +413,40 @@ hl.gesture({
       zoom_level,
   mode = "live"
 })
+
+
+-- smoother scrolling
+hl.config({
+  binds = {
+    scroll_event_delay = 30
+  }
+})
+
+-- https://wiki.hypr.land/configuring/code-snippets/#windows-magnifier-like-cursor-zoom
+local MAX_ZOOM = 4
+local MIN_ZOOM = 1
+local ZOOM_TOGGLE_FACTOR = 0.25
+
+---@param offset number
+---@return nil
+local function zoom(offset)
+  local current = hl.get_config("cursor.zoom_factor")
+
+  -- If no offset is provided, default to zoom after toggle, else use passed zoom value
+  current = current + (offset and offset or ZOOM_TOGGLE_FACTOR)
+  if current < MIN_ZOOM then current = MIN_ZOOM end
+  if current > MAX_ZOOM then current = MAX_ZOOM end
+
+  hl.config({ cursor = { zoom_factor = current } })
+end
+
+hl.bind("SHIFT + SUPER + mouse_up", function()
+  zoom(zoom_level)
+end)
+hl.bind("SHIFT + SUPER + mouse_down", function()
+  zoom(-zoom_level)
+end)
+
 
 hl.on("hyprland.start",
   function()
