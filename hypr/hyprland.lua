@@ -210,9 +210,10 @@ hl.bind("SUPER + M",
   hl.dsp.window.move({ workspace = "special" }))
 hl.bind("SUPER + CTRL + M", hl.dsp.window.move({ workspace = "e+0" }))
 -- hl.bind("SUPER + CTRL + M", hl.dsp.workspace.toggle_special())
-hl.bind("SUPER + up", hl.dsp.focus({ workspace = "special" }))
+hl.bind("SUPER + up", hl.dsp.focus({ workspace = "special:special" }))
+-- hl.bind("SUPER + down", hl.dsp.focus({ workspace = "special:special" }))
 -- hl.bind("SUPER + down", hl.dsp.focus({ workspace = "previous" }))
-hl.bind("SUPER + down", hl.dsp.workspace.toggle_special())
+hl.bind("SUPER + down", hl.dsp.workspace.toggle_special("special"))
 
 -- env = FREE_SOUNDS,/run/current-system/sw/share/sounds/freedesktop/stereo/
 local CAM_SHUTTER = "${FREE_SOUNDS}camera-shutter.oga"
@@ -308,7 +309,7 @@ hl.window_rule({
 hl.window_rule({ match = { title = "^Rename.*" }, float = true })
 hl.window_rule({ match = { class = "nm-connection-editor" }, float = true })
 hl.window_rule({ match = { class = ".*(blueman-manager).*" }, float = true })
-hl.window_rule({ match = { title = "^(Grok)(.*)$" }, workspace = "special:special" })
+hl.window_rule({ match = { title = "^(Grok)(.*)$" }, workspace = "special" })
 hl.window_rule({ match = { focus = true }, opacity = 1 })
 
 hl.window_rule({ match = { title = ".*Access Request$" }, keep_aspect_ratio = true, float = true, size = "90% 90%", center = true, dim_around = true })
