@@ -11,19 +11,22 @@ hl.on("hyprland.start",
 
 -- # Workspaces
 
-hl.bind("SUPER + down",
-  hl.dsp.exec_cmd(
-    "hyprctl activewindow -j | rg '\"name\": \"special:special\"' && hyprctl dispatch togglespecialworkspace || eww update show-workspaces=false && eww close workspaces || eww open workspaces && eww update show-workspaces=true")
-)
-hl.bind(
-  "SUPER + up",
-  hl.dsp.exec_cmd("eww active-windows | rg workspaces: && eww close workspaces")
-)
+-- hl.bind("SUPER + down",
+--   hl.dsp.exec_cmd(
+--     "hyprctl activewindow -j | rg '\"name\": \"special:special\"' && hyprctl dispatch togglespecialworkspace || eww update show-workspaces=false && eww close workspaces || eww open workspaces && eww update show-workspaces=true")
+
+-- )
+-- hl.bind(
+--   "SUPER + up",
+--   hl.dsp.exec_cmd("eww active-windows | rg workspaces: && eww close workspaces")
+-- )
+
 hl.bind(
   "escape",
   hl.dsp.exec_cmd("eww update show-workspaces=false && eww close workspaces"),
   { non_consuming = true }
 )
+
 hl.bind(
   MAIN_MOD .. " + SHIFT + L",
   hl.dsp.exec_cmd("eww update activeworkspace=`hyprctl activeworkspace -j`\"\""),
@@ -36,20 +39,6 @@ hl.bind(
 )
 
 
-hl.bind(
-  "SUPER + down",
-  hl.dsp.exec_cmd(
-    "hyprctl activewindow -j | rg '\"name\": \"special:special\"' && hyprctl dispatch togglespecialworkspace || eww update show-workspaces=false && eww close workspaces || eww open workspaces && eww update show-workspaces=true")
-)
-hl.bind(
-  "SUPER + up",
-  hl.dsp.exec_cmd("eww active-windows | rg workspaces: && eww close workspaces")
-)
-hl.bind(
-  "escape",
-  hl.dsp.exec_cmd("eww update show-workspaces=false && eww close workspaces"),
-  { non_consuming = true }
-)
 hl.bind(
   MAIN_MOD .. " + SHIFT + L",
   hl.dsp.exec_cmd("eww update activeworkspace=`hyprctl activeworkspace -j`"),
