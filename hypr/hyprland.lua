@@ -309,7 +309,7 @@ hl.window_rule({
 hl.window_rule({ match = { title = "^Rename.*" }, float = true })
 hl.window_rule({ match = { class = "nm-connection-editor" }, float = true })
 hl.window_rule({ match = { class = ".*(blueman-manager).*" }, float = true })
-hl.window_rule({ match = { title = "^(Grok)(.*)$" }, workspace = "special" })
+hl.window_rule({ match = { title = "^(Grok)(.*)$" }, workspace = "special:special" })
 hl.window_rule({ match = { focus = true }, opacity = 1 })
 
 hl.window_rule({ match = { title = ".*Access Request$" }, keep_aspect_ratio = true, float = true, size = "90% 90%", center = true, dim_around = true })
