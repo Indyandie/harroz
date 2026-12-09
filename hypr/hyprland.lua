@@ -52,6 +52,7 @@ hl.env("GDK_SCALE", "2")
 
 --  QT
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+-- hl.env("QT_STYLE_OVERRIDE", "adwaita-dark")
 hl.env("QT_QPA_PLATFORM", "wayland") -- xcb breaks some things
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
@@ -177,7 +178,7 @@ hl.bind("SUPER + F", hl.dsp.window.float())
 hl.bind("ALT + F", hl.dsp.window.fullscreen_state({ action = "toggle", internal = 0, client = 3 }))
 
 -- EXIT/QUIT Hyprland
-hl.bind("CTRL + SUPER + CTRL + Q", hl.dsp.exit())
+hl.bind("CTRL + SUPER + Q", hl.dsp.exit())
 
 hl.bind("SHIFT + SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 
